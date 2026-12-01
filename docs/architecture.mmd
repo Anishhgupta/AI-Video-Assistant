@@ -1,0 +1,24 @@
+flowchart TD
+    A[YouTube URL / Video Upload / Local File] --> B{Transcript in cache?}
+    B -- No --> C[yt-dlp / pydub + FFmpeg]
+    C --> D[Whisper transcription]
+    D --> E[Save transcript cache]
+    E --> F[Transcript]
+    B -- Yes --> F
+    F --> G{Analysis in cache?}
+    G -- No --> H[Hierarchical map-reduce summary via Groq]
+    H --> I[Title generation + combined JSON extraction]
+    I --> J[Cache summary and insights]
+    J --> K[Streamlit dashboard]
+    G -- Yes --> K
+    F --> L{Video-specific Chroma collection exists?}
+    L -- No --> M[Split transcript + Jina embeddings]
+    M --> N[Store video collection in ChromaDB]
+    N --> O[Hybrid RAG retriever]
+    L -- Yes --> O
+    O --> P[Semantic MMR + keyword + neighbor chunks]
+    K --> Q[User asks question]
+    Q --> P
+    P --> R[Retrieved context + cached summary]
+    R --> S[Groq answer generation]
+    S --> K

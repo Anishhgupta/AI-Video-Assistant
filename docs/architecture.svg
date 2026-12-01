@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="515" viewBox="0 0 1360 515" role="img" aria-label="AI Video Assistant architecture">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b0b16"/><stop offset="1" stop-color="#171329"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9f87ff"/></marker></defs>
+<rect width="1360" height="515" rx="24" fill="url(#bg)"/>
+<text x="70" y="42" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="#f4f0ff">AI Video Assistant — Architecture</text>
+<rect x="70" y="72" width="305" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="88" y="98" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Video input</text>
+<text x="88" y="118" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">YouTube · upload · local file</text>
+<rect x="70" y="170" width="305" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="88" y="196" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Transcript cache</text>
+<text x="88" y="216" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Skip repeated downloads and Whisper</text>
+<rect x="70" y="268" width="305" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="88" y="294" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Whisper pipeline</text>
+<text x="88" y="314" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">yt-dlp · pydub · FFmpeg · Whisper</text>
+<rect x="70" y="366" width="305" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="88" y="392" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Cached transcript</text>
+<text x="88" y="412" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Reusable per-video text</text>
+<rect x="467" y="268" width="370" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="485" y="294" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Groq analysis</text>
+<text x="485" y="314" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Hierarchical summary · title · JSON insights</text>
+<rect x="467" y="366" width="370" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="485" y="392" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Analysis cache</text>
+<text x="485" y="412" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Reuse summaries and extraction</text>
+<rect x="930" y="268" width="350" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="948" y="294" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Jina + ChromaDB</text>
+<text x="948" y="314" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Separate collection per transcript</text>
+<rect x="930" y="366" width="350" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="948" y="392" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Hybrid retrieval</text>
+<text x="948" y="412" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">MMR · keywords · neighboring chunks</text>
+<rect x="467" y="72" width="370" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="485" y="98" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Streamlit UI</text>
+<text x="485" y="118" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Summary · transcript · insights · chat</text>
+<rect x="930" y="72" width="350" height="62" rx="12" fill="#1a1b2d" stroke="#5d4d83" stroke-width="1.5"/>
+<text x="948" y="98" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#efeaff">Groq RAG answers</text>
+<text x="948" y="118" font-family="Arial, sans-serif" font-size="12" fill="#bcb5d7">Grounded response from retrieved evidence</text>
+<path d="M222 134 L222 170" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M222 232 L222 268" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M222 330 L222 366" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M375 397 L467 397" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M375 397 L930 397" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M652 134 L652 268" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M652 330 L652 366" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M837 299 L930 299" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M1105 330 L1105 366" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M1105 268 L1105 134" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M930 103 L837 103" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M467 103 L375 103" fill="none" stroke="#9f87ff" stroke-width="2" marker-end="url(#arrow)" opacity=".85"/>
+<text x="70" y="480" font-family="Arial, sans-serif" font-size="14" fill="#aca4c5">Cache branches and retrieval arrows are simplified. Chat turns reuse the selected video’s Chroma collection.</text></svg>

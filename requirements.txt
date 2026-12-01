@@ -1,0 +1,21 @@
+# Core web application
+streamlit>=1.35,<2
+python-dotenv>=1.0,<2
+
+# Video download and audio conversion
+yt-dlp
+pydub
+
+# Local Whisper transcription (requires FFmpeg executable)
+openai-whisper
+
+# LangChain / Groq RAG backend
+langchain-core
+langchain-community
+langchain-groq
+langchain-chroma
+langchain-text-splitters
+chromadb
+
+# JinaEmbeddings and Whisper dependencies are installed transitively.
+# Keep your local environment versions if the project already works.
