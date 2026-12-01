@@ -1,112 +1,163 @@
+
 # 🎬 AI Video Assistant
 
-**Transcribe, summarize, extract insights, and ask questions about YouTube videos and local media.** An end-to-end Streamlit application using Whisper, Groq, LangChain, Jina Embeddings, and ChromaDB.
+**Transcribe, summarize, extract insights, and ask questions about YouTube videos and local media.**
 
-> **Project status:** Locally tested with several videos. Public deployment is not yet verified. Model-generated summaries and answers can contain transcription mistakes, missed facts, or unsupported interpretations.
+An end-to-end AI-powered Streamlit application built with Whisper, Groq, LangChain, Jina Embeddings, and ChromaDB.
 
-## Features
+> **Project status:** Working locally and deployed on Streamlit Community Cloud. File uploads successfully support transcription, summarization, and insight extraction. YouTube URL processing currently encounters HTTP 403 on the hosted instance.
 
-- **Flexible input:** YouTube URLs, local file paths, or uploaded audio/video files.
-- **Whisper transcription:** Downloads or extracts audio and transcribes it locally.
-- **Caching:** Reuses transcripts, partial/final summaries, analysis results, and previously indexed video documents.
-- **Long-video summarization:** Hierarchical map/reduce summary generation for limited API throughput.
-- **Combined extraction:** Identifies action items, key decisions, and open questions in one pass over transcript sections.
-- **Ask the video:** Video-specific Chroma collections with Jina embeddings and hybrid transcript retrieval; responses generated with Groq.
-- **Streamlit interface:** Dark UI, transcript/summary downloads, chat history, and a local chat exit/restart control.
+## 🚀 Live Demo
 
-## Screenshots
+**[Launch AI Video Assistant](https://YOUR-APP-NAME.streamlit.app/)**
 
-Screenshots from the local Streamlit interface (Elden Ring lore example; AI-generated content is illustrative and may not be factually correct).
+> Replace the link above with your actual deployed Streamlit URL.
 
-### Dashboard — summary and transcript
+The public demo supports uploading audio and video files for AI-powered analysis.
 
-![AI Video Assistant dashboard showing video summary, transcript viewer, and input options](docs/screenshots/01-overview.webp)
+**Recommended:** Use the file-upload option when testing the deployed application.
 
-### Structured insights — action items, decisions, questions
+### Deployment Status
 
-![Three panels showing action items, key decisions, and open questions](docs/screenshots/02-extracted-insights.webp)
+| Feature | Status |
+| --- | --- |
+| Streamlit Interface | ✅ Working |
+| Audio File Upload | ✅ Working |
+| Whisper Transcription | ✅ Working |
+| AI Summarization | ✅ Working |
+| Key Insights Extraction | ✅ Working |
+| RAG-Based Chatbot | 🧪 Cloud verification pending |
+| YouTube URL Processing | ⚠️ HTTP 403 on cloud |
 
-### Transcript-grounded RAG answer
+> **Note:** YouTube downloads may fail on Streamlit Community Cloud because of restrictions affecting cloud-hosted requests. YouTube URL processing has worked locally, while uploaded files work on the deployed application.
 
-![Chat interface with a grounded answer about Destined Death](docs/screenshots/03-chat-answer.webp)
+## ✨ Features
 
-### Multi-turn Q&A
+- **YouTube and Local Media Support:** Process YouTube URLs, local files, or uploaded audio/video content.
+- **Whisper Transcription:** Convert spoken audio into text using OpenAI Whisper.
+- **AI-Powered Summarization:** Generate structured summaries using Groq-hosted LLMs.
+- **Hierarchical Summarization:** Process longer transcripts using map-reduce summarization.
+- **Structured Insight Extraction:** Identify action items, key decisions, and unresolved questions.
+- **Retrieval-Augmented Generation:** Ask natural-language questions about video content.
+- **Hybrid Retrieval:** Combine semantic similarity, keyword matching, and neighboring transcript chunks.
+- **Vector Database:** Store transcript embeddings using Jina and ChromaDB.
+- **Intelligent Caching:** Reuse transcripts, summaries, analyses, and embeddings.
+- **Interactive Streamlit UI:** Explore summaries, extracted insights, and chat responses.
 
-![Video chat showing multiple Elden Ring lore questions and responses](docs/screenshots/04-rag-conversation.webp)
+## 📸 Screenshots
 
-### Thematic questions
+### Dashboard — Summary and Transcript
 
-![RAG chatbot discussing philosophical themes of the Golden Order](docs/screenshots/05-philosophy-questions.webp)
+![AI Video Assistant Dashboard](docs/screenshots/01-overview.webp)
 
-## Architecture
+### Structured Insights
 
-![AI Video Assistant architecture diagram](docs/architecture.svg)
+![Extracted Action Items, Decisions and Questions](docs/screenshots/02-extracted-insights.webp)
 
-**Editable diagram:** [`docs/architecture.mmd`](docs/architecture.mmd) (Mermaid source).
+### Transcript-Grounded RAG Answers
 
-<details>
-<summary>View workflow as Mermaid</summary>
+![RAG Chat Answer](docs/screenshots/03-chat-answer.webp)
+
+### Multi-Turn Question Answering
+
+![RAG Chat Conversation](docs/screenshots/04-rag-conversation.webp)
+
+### Philosophical and Thematic Questions
+
+![Philosophical Questions](docs/screenshots/05-philosophy-questions.webp)
+
+*Screenshots demonstrate video analysis using Elden Ring lore content. AI-generated responses may contain inaccuracies.*
+
+## 🏗️ System Architecture
+
+![AI Video Assistant Architecture](docs/architecture.svg)
+
+The editable Mermaid diagram is available in [`docs/architecture.mmd`](docs/architecture.mmd).
+
+### Processing Workflow
 
 ```mermaid
 flowchart TD
-    A[YouTube URL / Video Upload / Local File] --> B{Transcript in cache?}
-    B -- No --> C[yt-dlp / pydub + FFmpeg]
-    C --> D[Whisper transcription]
-    D --> E[Save transcript cache]
-    E --> F[Transcript]
-    B -- Yes --> F
-    F --> G{Analysis in cache?}
-    G -- No --> H[Hierarchical map-reduce summary via Groq]
-    H --> I[Title generation + combined JSON extraction]
-    I --> J[Cache summary and insights]
-    J --> K[Streamlit dashboard]
-    G -- Yes --> K
-    F --> L{Video-specific Chroma collection exists?}
-    L -- No --> M[Split transcript + Jina embeddings]
-    M --> N[Store video collection in ChromaDB]
-    N --> O[Hybrid RAG retriever]
-    L -- Yes --> O
-    O --> P[Semantic MMR + keyword + neighbor chunks]
-    K --> Q[User asks question]
+    A[YouTube URL / Uploaded File] --> B{Transcript Cached?}
+
+    B -- No --> C[Audio Processing]
+    C --> D[FFmpeg and Pydub]
+    D --> E[Whisper Transcription]
+    E --> F[Save Transcript]
+
+    B -- Yes --> G[Load Transcript]
+    F --> G
+
+    G --> H{Analysis Cached?}
+
+    H -- No --> I[Groq Hierarchical Summarization]
+    I --> J[Title and Insights Extraction]
+    J --> K[Cache Analysis]
+
+    H -- Yes --> L[Streamlit Dashboard]
+    K --> L
+
+    G --> M[Text Chunking]
+    M --> N[Jina Embeddings]
+    N --> O[ChromaDB Vector Store]
+
+    O --> P[Hybrid Retrieval]
+    L --> Q[User Question]
     Q --> P
-    P --> R[Retrieved context + cached summary]
-    R --> S[Groq answer generation]
-    S --> K
+
+    P --> R[Relevant Transcript Context]
+    R --> S[Groq LLM]
+    S --> T[Grounded Answer]
+    T --> L
 ```
-</details>
 
-**How it works:** Input media is downloaded or loaded, audio is transcribed by Whisper (unless the text is already cached), and a Groq-powered hierarchical chain generates a summary and title. A single structured extraction pass finds actionable items, decisions, and open questions. Transcript chunks are embedded using Jina and stored in an isolated Chroma collection. For each question, the RAG engine searches relevant transcript evidence and supplies that context, optionally alongside the cached summary, to Groq to generate an answer.
+### How It Works
 
-> Reusing cached transcripts and indexing reduces repeated work, but **new** videos and **new** chat questions can still use API quota. Accuracy and citation labels depend on transcription and retrieval quality.
+1. A user provides a YouTube URL or uploads an audio/video file.
+2. The application checks for an existing cached transcript.
+3. If necessary, audio is extracted, converted, and divided into chunks.
+4. Whisper transcribes the audio.
+5. Groq generates a structured summary and extracts useful information.
+6. The transcript is divided into smaller text chunks and embedded using Jina.
+7. ChromaDB stores the embeddings for video-specific retrieval.
+8. The user asks a question through the Streamlit chatbot.
+9. Hybrid retrieval identifies relevant transcript passages.
+10. Groq uses the retrieved context to generate an answer.
 
-## Technology
+## 🛠️ Technology Stack
 
-| Layer | Tools |
+| Component | Technology |
 | --- | --- |
-| UI | Streamlit, Python |
-| Video/audio | yt-dlp, pydub, FFmpeg |
-| Transcription | OpenAI Whisper (local CPU/GPU inference) |
-| LLM | Groq API (`openai/gpt-oss-20b`) |
-| Orchestration | LangChain |
-| Embeddings | Jina Embeddings v3 (`JINA_API_KEY`) |
-| Vector search | ChromaDB; MMR + keyword / neighbor retrieval |
+| Programming Language | Python |
+| Frontend | Streamlit |
+| Speech Recognition | OpenAI Whisper |
+| LLM Inference | Groq API |
+| LLM Model | openai/gpt-oss-20b |
+| LLM Orchestration | LangChain |
+| Embeddings | Jina Embeddings v3 |
+| Vector Database | ChromaDB |
+| Retrieval | Semantic MMR + Keyword Search |
+| Audio Processing | yt-dlp, Pydub, FFmpeg |
 | Configuration | python-dotenv |
 
-## Repository layout
+## 📂 Project Structure
 
 ```text
 AI-Video-Assistant/
-├── app.py                      # Streamlit app
-├── main.py                     # Terminal pipeline/chat (optional)
+├── app.py
+├── main.py
+│
 ├── core/
 │   ├── transcriber.py
 │   ├── summarize.py
 │   ├── extractor.py
 │   ├── rag_engine.py
-│   └── vectore_store.py        # Existing filename: 'vectore_store'
+│   └── vectore_store.py
+│
 ├── utils/
 │   ├── audio_processor.py
 │   └── transcript_cache.py
+│
 ├── docs/
 │   ├── architecture.svg
 │   ├── architecture.mmd
@@ -116,84 +167,160 @@ AI-Video-Assistant/
 │       ├── 03-chat-answer.webp
 │       ├── 04-rag-conversation.webp
 │       └── 05-philosophy-questions.webp
+│
 ├── requirements.txt
+├── packages.txt
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-**Not committed:** `.env`, `cache/`, `downloads/`, `vector_db/`, Whisper model files, or user-uploaded media. Those are generated locally. The first run on a video may be slower because these are intentionally not included in the repository.
+Temporary downloads, cached analyses, API keys, and vector database files are excluded from version control.
 
-## Installation (Windows / PowerShell)
+## ⚙️ Local Installation
 
 ### 1. Prerequisites
 
-- Python **3.12** recommended, especially since this project was tested with Python 3.12.
-- [Git](https://git-scm.com/downloads).
-- **FFmpeg** executable installed and accessible from your terminal (`ffmpeg -version`). `pydub` and Whisper use it to handle media.
-- Groq and Jina API keys (see provider consoles for current access limits and billing conditions).
+Ensure you have:
 
-### 2. Clone and set up the project
+- Python 3.12
+- Git
+- FFmpeg installed and available in PATH
+- Groq API key
+- Jina API key
 
-```powershell
-git clone https://github.com/YOUR_USERNAME/AI-Video-Assistant.git
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/Anishhgupta/AI-Video-Assistant.git
 cd AI-Video-Assistant
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
 ```
 
-If PowerShell blocks environment activation, use `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` and `.\.venv\Scripts\python.exe -m streamlit run app.py` instead.
+### 3. Create a Virtual Environment
 
-### 3. Set API keys
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-Edit `.env` (never commit it):
+### 4. Install Dependencies
 
-```dotenv
-GROQ_API_KEY=your_real_groq_key
-JINA_API_KEY=your_real_jina_key
+```powershell
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+```env
+GROQ_API_KEY=your_groq_api_key
+JINA_API_KEY=your_jina_api_key
 WHISPER_MODEL=small
 ```
 
-Whisper can run on CPU (using FP32 instead of FP16); larger models can require more RAM and CPU/GPU resources.
+Do not commit your actual API keys.
 
-### 4. Run
+### 6. Run the Streamlit Application
 
 ```powershell
 streamlit run app.py
 ```
 
-Or use the command-line experience:
+Open the displayed local Streamlit URL in your browser.
+
+### 7. Optional: Run the Terminal Version
 
 ```powershell
 python main.py
 ```
 
-In Streamlit, choose **YouTube URL**, **Upload file**, or **Local file path**, select the language, and click **Analyse video**. After processing, ask questions in the chat. Type `exit`, `quit`, or `0` to end the chat locally without an LLM request.
+## 🧠 Retrieval-Augmented Generation
 
-## API quotas and performance
+The RAG system uses a hybrid retrieval approach to improve answer quality.
 
-- Groq limits are determined by your account and selected model; requests can return 429 under heavy use.
-- Hierarchical summarization and limited retrieved context reduce the chance of oversized Groq requests.
-- Caching avoids repeated transcription, analysis, and embedding work for unchanged transcripts.
-- Whisper runs on the machine hosting Streamlit. A public cloud deployment may run out of CPU/RAM or have download restrictions, so **cloud deployment has not yet been verified**.
-- This project uses API-based inference for summarization and RAG. Whisper inference is local.
+**Semantic retrieval:** Uses Jina embeddings and ChromaDB to locate conceptually relevant transcript passages.
 
-## Limitations / future work
+**Keyword retrieval:** Finds passages containing important words, names, and technical terms.
 
-- Whisper may mishear proper names or uncommon terms; aliases and keyword retrieval help but are not perfect.
-- Long, cross-chunk relationship questions can still fail, and LLM interpretations may be overconfident.
-- Add evaluation tests for factual grounding, plus safer handling of multiple concurrent users if deploying publicly.
-- Optional enhancements: source timestamps, BM25 ranking, conversation-aware retrieval, and answer caching.
+**Neighboring chunks:** Includes surrounding transcript context to reduce information loss.
 
-## Privacy and security
+**Summary-enhanced context:** Uses cached summary information alongside retrieved transcript passages when available.
 
-- **Never commit** `.env`, `.streamlit/secrets.toml`, video downloads, cached transcripts, or `vector_db/`.
-- Check whether you have permission to download/process particular videos and respect platform rules and copyright.
-- If hosting publicly, user-submitted content may be sent to your configured LLM/embedding providers, and all visitors may share your API budget. Consider authentication, quotas, and storage cleanup.
+**Grounded responses:** Instructs the LLM to answer using video evidence and acknowledge missing information.
 
-## Author
+The system is designed to reduce hallucinations, although generated answers are not guaranteed to be accurate.
 
-Built by [Anishhgupta](https://github.com/Anishhgupta). 
+## 💾 Intelligent Caching
+
+The application caches:
+
+- Transcripts
+- Intermediate and final summaries
+- Structured insights
+- Vector embeddings
+- Video-specific ChromaDB collections
+
+This reduces repeated processing and unnecessary API usage when analyzing previously processed videos.
+
+## ⚠️ Known Deployment Limitations
+
+### YouTube HTTP 403
+
+YouTube audio downloading currently fails on the deployed Streamlit Community Cloud instance with:
+
+```text
+ERROR: unable to download video data:
+HTTP Error 403: Forbidden
+```
+
+The issue may involve restrictions on cloud-hosted YouTube download requests.
+
+**Workaround:** Upload an audio/video file through the application's file-upload option.
+
+YouTube URL processing has worked in local development.
+
+### Whisper Resource Requirements
+
+Whisper transcription runs on the hosting machine.
+
+Large recordings may require significant processing time and memory, especially on CPU-only hosting environments.
+
+### Temporary Cloud Storage
+
+Transcript caches, downloaded audio, and ChromaDB data may be lost when the Streamlit application restarts or is redeployed.
+
+### API Rate Limits
+
+Groq and Jina API usage is subject to provider quotas and rate limits.
+
+A publicly accessible demo may share these limits across multiple visitors.
+
+### RAG Deployment Verification
+
+The RAG pipeline has been tested locally. Cloud-based question answering should be tested separately to verify embedding and vector retrieval functionality.
+
+## 🔮 Future Improvements
+
+- Improve recognition of uncommon names and terminology.
+- Introduce BM25-based keyword ranking.
+- Add timestamp-based video citations.
+- Implement answer caching.
+- Improve conversation-aware retrieval.
+- Add automated RAG evaluation.
+- Improve deployment scalability and storage persistence.
+- Investigate more reliable cloud-based YouTube input handling.
+
+## 🔒 Privacy and Security
+
+- API keys are stored in environment variables or Streamlit secrets.
+- Sensitive configuration files are excluded using `.gitignore`.
+- Downloaded media and cached transcripts are not committed to GitHub.
+- Video/audio content may be processed by configured external API providers.
+- Users should only process media they are authorized to use.
+
+## 👨‍💻 Author
+
+Developed by [Anishhgupta](https://github.com/Anishhgupta).
+
+**GitHub:** [AI-Video-Assistant](https://github.com/Anishhgupta/AI-Video-Assistant)
