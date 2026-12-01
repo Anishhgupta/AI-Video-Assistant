@@ -11,7 +11,7 @@ An end-to-end AI-powered Streamlit application built with Whisper, Groq, LangCha
 
 **[Launch AI Video Assistant](https://ai-video-assistant-mym5s7idfze65dpmasdmlw.streamlit.app/)**
 
-> Replace the link above with your actual deployed Streamlit URL.
+
 
 The public demo supports uploading audio and video files for AI-powered analysis.
 
