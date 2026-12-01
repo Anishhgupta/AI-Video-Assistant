@@ -3,7 +3,7 @@ streamlit>=1.35,<2
 python-dotenv>=1.0,<2
 
 # Video download and audio conversion
-yt-dlp
+yt-dlp[default,deno]
 pydub
 
 # Local Whisper transcription (requires FFmpeg executable)
